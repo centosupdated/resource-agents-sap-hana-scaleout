@@ -28,8 +28,8 @@
 Name:		resource-agents-sap-hana-scaleout
 Summary:	SAP HANA Scale-Out cluster resource agents
 Epoch:		1
-Version:	0.163.2
-Release:	6%{?rcver:%{rcver}}%{?numcomm:.%{numcomm}}%{?alphatag:.%{alphatag}}%{?dirty:.%{dirty}}%{?dist}
+Version:	0.164.0
+Release:	1%{?rcver:%{rcver}}%{?numcomm:.%{numcomm}}%{?alphatag:.%{alphatag}}%{?dirty:.%{dirty}}%{?dist}
 License:	GPLv2+
 URL:		https://github.com/SUSE/SAPHanaSR-ScaleOut
 %if 0%{?fedora} || 0%{?centos_version} || 0%{?rhel}
@@ -39,7 +39,11 @@ Group:		Productivity/Clustering/HA
 %endif
 Source0:	%{upstream_prefix}-%{upstream_version}.tar.gz
 Source1:	%{saphana_scaleout_prefix}-%{saphana_scaleout_hash}.tar.gz
-Patch0:		SAPHanaSR-monitor-fix-tolower-error.patch
+Patch0: 	SAPHanaSR-monitor-fix-tolower-error.patch
+Patch1: 	bz1827107-sap-hana-scaleout-1-timeouts-recommendations.patch
+Patch2: 	bz1827107-sap-hana-scaleout-2-timeouts-recommendations.patch
+Patch3: 	bz1827107-sap-hana-scaleout-3-fixes.patch
+Patch4: 	bz1827107-sap-hana-scaleout-4-sapstartsrv-fix.patch
 
 BuildArch:	noarch
 
@@ -67,6 +71,10 @@ environment.
 %setup -q -T -D -a 1 -n %{upstream_prefix}-%{upstream_version}
 
 %patch0 -p1
+%patch1 -p1
+%patch2 -p1
+%patch3 -p1
+%patch4 -p1
 
 # add SAPHana agents to Makefile.am
 mv %{saphana_scaleout_prefix}-%{saphana_scaleout_hash}/SAPHana/ra/SAPHana* heartbeat
@@ -150,6 +158,11 @@ rm -rf %{buildroot}
 %exclude /usr/src
 
 %changelog
+* Thu Apr 30 2020 Oyvind Albrigtsen <oalbrigt@redhat.com> - 0.164.0-1
+- Set default timeouts based on recommendations and a couple of bugfixes
+
+  Resolves: rhbz#1827107
+
 * Tue Feb 18 2020 Oyvind Albrigtsen <oalbrigt@redhat.com> - 0.163.2-6
 - Add Conflicts: to avoid future CI gating errors
 
