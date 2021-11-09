@@ -29,7 +29,7 @@ Name:		resource-agents-sap-hana-scaleout
 Summary:	SAP HANA Scale-Out cluster resource agents
 Epoch:		1
 Version:	0.180.0
-Release:	0%{?rcver:%{rcver}}%{?numcomm:.%{numcomm}}%{?alphatag:.%{alphatag}}%{?dirty:.%{dirty}}%{?dist}.3
+Release:	1%{?rcver:%{rcver}}%{?numcomm:.%{numcomm}}%{?alphatag:.%{alphatag}}%{?dirty:.%{dirty}}%{?dist}
 License:	GPLv2+
 URL:		https://github.com/SUSE/SAPHanaSR-ScaleOut
 %if 0%{?fedora} || 0%{?centos_version} || 0%{?rhel}
@@ -148,10 +148,10 @@ rm -rf %{buildroot}
 %exclude %{_mandir}/man8/SAPHanaSR-manageAttr.8.gz
 
 %changelog
-* Mon Aug  2 2021 Oyvind Albrigtsen <oalbrigt@redhat.com> - 0.180.0-0.3
+* Mon Aug  2 2021 Oyvind Albrigtsen <oalbrigt@redhat.com> - 0.180.0-1
 - Add HANA MTR multi-site cluster support
 
-  Resolves: rhbz#1987660
+  Resolves: rhbz#1987634
 
 * Thu Apr 30 2020 Oyvind Albrigtsen <oalbrigt@redhat.com> - 0.164.0-1
 - Set default timeouts based on recommendations and a couple of bugfixes
