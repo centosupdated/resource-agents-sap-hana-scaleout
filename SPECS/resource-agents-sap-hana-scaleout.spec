@@ -29,7 +29,7 @@ Name:		resource-agents-sap-hana-scaleout
 Summary:	SAP HANA Scale-Out cluster resource agents
 Epoch:		1
 Version:	0.180.0
-Release:	1%{?rcver:%{rcver}}%{?numcomm:.%{numcomm}}%{?alphatag:.%{alphatag}}%{?dirty:.%{dirty}}%{?dist}
+Release:	1%{?rcver:%{rcver}}%{?numcomm:.%{numcomm}}%{?alphatag:.%{alphatag}}%{?dirty:.%{dirty}}%{?dist}.2
 License:	GPLv2+
 URL:		https://github.com/SUSE/SAPHanaSR-ScaleOut
 %if 0%{?fedora} || 0%{?centos_version} || 0%{?rhel}
@@ -39,6 +39,9 @@ Group:		Productivity/Clustering/HA
 %endif
 Source0:	%{upstream_prefix}-%{upstream_version}.tar.gz
 Source1:	%{saphana_scaleout_prefix}-%{saphana_scaleout_hash}.tar.gz
+Patch0:		bz2043016-1-SAPHanaController-SAPHanaTopology-add-systemd-support.patch
+Patch1:		bz2043016-2-SAPHanaController-SAPHanaTopology-suppress-systemctl-output.patch
+Patch2:		bz2043016-3-SAPHanaController-SAPHanaTopology-fix-list-unit-files-issue.patch
 
 BuildArch:	noarch
 
@@ -71,6 +74,10 @@ sed -i -e '/			SAPInstance		\\/a\			SAPHanaController			\\\n			SAPHanaTopology		
 sed -i -e '/                          ocf_heartbeat_SAPInstance.7 \\/a\                          ocf_heartbeat_SAPHanaController.7 \\\n                          ocf_heartbeat_SAPHanaTopology.7 \\' doc/man/Makefile.am
 
 cp %{saphana_scaleout_prefix}-%{saphana_scaleout_hash}/SAPHana/doc/LICENSE .
+
+%patch0 -p1
+%patch1 -p1
+%patch2 -p1
 
 %build
 if [ ! -f configure ]; then
@@ -148,6 +155,11 @@ rm -rf %{buildroot}
 %exclude %{_mandir}/man8/SAPHanaSR-manageAttr.8.gz
 
 %changelog
+* Tue Feb  1 2022 Oyvind Albrigtsen <oalbrigt@redhat.com> - 0.180.0-1.2
+- SAPHanaController/SAPHanaTopology: add systemd support
+
+  Resolves: rhbz#2043016
+
 * Mon Aug  2 2021 Oyvind Albrigtsen <oalbrigt@redhat.com> - 0.180.0-1
 - Add HANA MTR multi-site cluster support
 
